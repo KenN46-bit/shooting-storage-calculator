@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="写真の撮影枚数や動画のビットレート・撮影時間から、必要なSDカードやメモリーカード容量を無料で計算できるシミュレーター。" />
+    <meta name="theme-color" content="#0b1220" />
+    <title>写真・動画 撮影容量シミュレーター｜SDカードは何GB必要？</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#calculator">計算ツールへ移動</a>
+    <header class="site-header">
+      <div class="page-shell">
+        <p class="eyebrow">PHOTO &amp; VIDEO STORAGE PLANNER</p>
+        <h1>写真・動画<br />撮影容量シミュレーター</h1>
+        <p class="lede">撮影枚数と動画時間から、余裕を持ったメモリーカード容量を計算します。</p>
+      </div>
+    </header>
+
+    <main id="calculator" class="page-shell">
+      <section class="calculator-card" aria-labelledby="calculator-title">
+        <div class="section-heading">
+          <p class="section-kicker">容量を計算する</p>
+          <h2 id="calculator-title">撮影プランを入力</h2>
+        </div>
+
+        <fieldset class="mode-selector">
+          <legend>計算する内容</legend>
+          <div class="segmented-control" role="radiogroup" aria-label="計算モード">
+            <label><input type="radio" name="mode" value="photo" checked /><span>写真</span></label>
+            <label><input type="radio" name="mode" value="video" /><span>動画</span></label>
+            <label><input type="radio" name="mode" value="both" /><span>写真＋動画</span></label>
+          </div>
+        </fieldset>
+
+        <form id="calculator-form" novalidate>
+          <fieldset class="input-group mode-photo">
+            <legend>写真の条件</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="photo-format">記録形式</label>
+                <select id="photo-format" name="photoFormat">
+                  <option value="raw">RAW</option>
+                  <option value="jpeg">JPEG</option>
+                  <option value="heif">HEIF</option>
+                  <option value="raw-jpeg">RAW + JPEG</option>
+                  <option value="raw-heif">RAW + HEIF</option>
+                  <option value="custom">カスタム</option>
+                </select>
+              </div>
+              <div class="field size-single">
+                <label for="photo-size">1枚あたりの平均ファイルサイズ</label>
+                <div class="unit-input"><input id="photo-size" name="photoSize" type="number" min="0.1" max="500" step="0.1" value="40" inputmode="decimal" /><span>MB</span></div>
+              </div>
+              <div class="field size-part-a" hidden>
+                <label for="photo-size-a"><span class="component-name-a">RAW</span> 1枚あたり</label>
+                <div class="unit-input"><input id="photo-size-a" name="photoSizeA" type="number" min="0.1" max="500" step="0.1" value="40" inputmode="decimal" /><span>MB</span></div>
+              </div>
+              <div class="field size-part-b" hidden>
+                <label for="photo-size-b"><span class="component-name-b">JPEG</span> 1枚あたり</label>
+                <div class="unit-input"><input id="photo-size-b" name="photoSizeB" type="number" min="0.1" max="500" step="0.1" value="10" inputmode="decimal" /><span>MB</span></div>
+              </div>
+              <div class="field">
+                <label for="shots">撮影枚数（1日あたり）</label>
+                <div class="unit-input"><input id="shots" name="shots" type="number" min="1" max="1000000" step="1" value="3000" inputmode="numeric" /><span>枚</span></div>
+              </div>
+              <div class="field">
+                <label for="photo-days">撮影日数／イベント数</label>
+                <div class="unit-input"><input id="photo-days" name="photoDays" type="number" min="1" max="365" step="1" value="1" inputmode="numeric" /><span>日</span></div>
+              </div>
+            </div>
+            <p class="field-help">ファイルサイズはカメラ・被写体・設定によって変化します。上の数値は計算例のための目安です。</p>
+          </fieldset>
+
+          <fieldset class="input-group mode-video" hidden>
+            <legend>動画の条件</legend>
+            <div class="form-grid">
+              <div class="field field-wide">
+                <label for="bitrate">ビットレート</label>
+                <div class="unit-input"><input id="bitrate" name="bitrate" type="number" min="1" max="5000" step="1" value="100" inputmode="decimal" /><span>Mbps</span></div>
+                <div class="preset-row" aria-label="ビットレートの入力補助">
+                  <span>入力補助</span>
+                  <button type="button" data-bitrate="50">50</button><button type="button" data-bitrate="100">100</button><button type="button" data-bitrate="150">150</button><button type="button" data-bitrate="200">200</button><button type="button" data-bitrate="400">400</button><button type="button" data-bitrate="600">600</button><button type="button" data-bitrate="1000">1000</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="hours">撮影時間（1日あたり）</label>
+                <div class="time-inputs"><div class="unit-input"><input id="hours" name="hours" type="number" min="0" max="99" step="1" value="2" inputmode="numeric" /><span>時間</span></div><div class="unit-input"><input id="minutes" name="minutes" type="number" min="0" max="59" step="1" value="0" inputmode="numeric" /><span>分</span></div></div>
+              </div>
+              <div class="field">
+                <label for="video-days">撮影日数／イベント数</label>
+                <div class="unit-input"><input id="video-days" name="videoDays" type="number" min="1" max="365" step="1" value="1" inputmode="numeric" /><span>日</span></div>
+              </div>
+            </div>
+            <p class="field-help">ビットレートは特定機種の設定値ではなく、入力を助けるための例です。</p>
+          </fieldset>
+
+          <fieldset class="input-group compact-group">
+            <legend>安全マージン</legend>
+            <div class="margin-row">
+              <select id="margin" name="margin" aria-label="安全マージン">
+                <option value="0">0%</option><option value="10">10%</option><option value="20" selected>20%</option><option value="30">30%</option><option value="custom">カスタム</option>
+              </select>
+              <div id="custom-margin-wrap" class="unit-input" hidden><input id="custom-margin" name="customMargin" type="number" min="0" max="500" step="1" value="20" inputmode="numeric" /><span>%</span></div>
+            </div>
+          </fieldset>
+          <p id="validation-message" class="validation-message" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="results" aria-labelledby="result-title" aria-live="polite">
+        <div class="result-header">
+          <div><p class="section-kicker">計算結果</p><h2 id="result-title">必要な容量</h2></div>
+          <button id="share-button" class="share-button" type="button">条件を共有</button>
+        </div>
+        <div id="share-message" class="share-message" role="status" hidden></div>
+        <div class="recommendation-card recommended-storage">
+          <p>余裕を含めた推奨容量</p>
+          <output id="recommendation" class="recommendation-value">256GB</output>
+          <p id="recommendation-detail" class="recommendation-detail">理論上必要：120GB　→　20%余裕込み：144GB</p>
+          <p id="recommendation-note" class="recommendation-note"></p>
+          <div class="storage-product-links" hidden aria-hidden="true"></div>
+        </div>
+        <div id="summary-cards" class="summary-grid"></div>
+        <div class="storage-visual">
+          <div class="storage-visual-top"><h3>容量の内訳</h3><span id="storage-total-label">256GBカードの場合</span></div>
+          <div id="storage-bar" class="storage-bar" role="img" aria-label="容量の内訳"></div>
+          <div id="storage-legend" class="storage-legend"></div>
+        </div>
+
+        <div class="card-split-card">
+          <div><p class="section-kicker">カードを分けて使う</p><h3>使うカード容量を選択</h3></div>
+          <label for="selected-card" class="visually-hidden">使用するカード容量</label>
+          <select id="selected-card" name="selectedCard"><option value="32">32GB</option><option value="64">64GB</option><option value="128" selected>128GB</option><option value="256">256GB</option><option value="512">512GB</option><option value="1000">1TB</option><option value="2000">2TB</option></select>
+          <div id="split-result" class="split-result"></div>
+        </div>
+
+        <section class="comparison-section" aria-labelledby="comparison-title">
+          <div class="section-heading"><p class="section-kicker">比較する</p><h2 id="comparison-title">カード容量別の目安</h2></div>
+          <div class="table-scroll"><table><thead><tr><th scope="col">容量</th><th scope="col">写真推定枚数</th><th scope="col">動画推定時間</th><th scope="col">今回必要な枚数</th></tr></thead><tbody id="comparison-body"></tbody></table></div>
+        </section>
+      </section>
+
+      <section class="info-section" aria-labelledby="how-to-title">
+        <div><p class="section-kicker">使い方</p><h2 id="how-to-title">撮影前に、容量の不安をなくす</h2><ol><li>過去の写真や動画から、おおよそのファイルサイズ・ビットレートを確認</li><li>撮影予定の枚数・時間・日数を入力</li><li>安全マージンを設定し、推奨容量と必要枚数を確認</li></ol></div>
+        <div><p class="section-kicker">サイズが分からないとき</p><h2>数枚の平均を使うのがおすすめ</h2><p>過去に撮影したRAW/JPEGファイルを数枚確認して平均値を使うと、より実態に近づきます。メーカーの仕様表は目安にとどめ、被写体や撮影設定で容量が変わることを考慮してください。</p></div>
+      </section>
+
+      <aside class="privacy-note">入力内容はこの端末のブラウザ内だけに保存されます。サーバーへ送信されることはありません。</aside>
+    </main>
+    <footer class="site-footer"><div class="page-shell"><p>計算結果は目安です。ファイルサイズは撮影条件で変化し、カードの表示容量すべてを保存に使えるとは限りません。カメラが対応するカード規格・最大容量・書き込み速度をご確認ください。このツールはカードの速度性能を保証しません。大切な撮影では、容量に余裕を持つことをおすすめします。</p></div></footer>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
