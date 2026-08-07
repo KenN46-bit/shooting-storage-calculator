@@ -137,7 +137,7 @@ function makeSummary(state, result) {
   if (state.mode !== 'photo') {
     cards.push(['動画（1分あたり）', formatMB(state.bitrate * 60 / 8)]);
     cards.push(['動画（1時間あたり）', formatMB(state.bitrate * 3600 / 8)]);
-    cards.push(['動画（入力時間）', formatMB(result.videosMB / state.videoDays)]);
+    cards.push(['動画（記録時間）', formatMB(result.videosMB / state.videoDays)]);
     cards.push(['動画（全日程）', formatMB(result.videosMB)]);
   }
   cards.push(['安全マージン', `${state.margin}%（${formatGB(result.marginGB)}）`]);
@@ -177,7 +177,7 @@ export function validateState(state) {
     : isFiniteRange(state.photoSize, .1, 500);
   const photosAreValid = photoIsValid && isFiniteIntegerRange(state.shots, 1, 1000000) && isFiniteIntegerRange(state.photoDays, 1, 365);
   const videosAreValid = isFiniteRange(state.bitrate, 1, 5000) && isFiniteIntegerRange(state.hours, 0, 99) && isFiniteIntegerRange(state.minutes, 0, 59) && state.hours * 60 + state.minutes >= 1 && isFiniteIntegerRange(state.videoDays, 1, 365);
-  if (!MODES.includes(state.mode) || (state.mode !== 'video' && !photosAreValid) || (state.mode !== 'photo' && !videosAreValid) || !isFiniteRange(state.margin, 0, 500)) return '入力値を確認してください。撮影時間は1分以上、写真は1枚以上で入力します。';
+  if (!MODES.includes(state.mode) || (state.mode !== 'video' && !photosAreValid) || (state.mode !== 'photo' && !videosAreValid) || !isFiniteRange(state.margin, 0, 500)) return '入力値を確認してください。動画の記録時間は1分以上、写真は1枚以上で入力します。';
   return '';
 }
 

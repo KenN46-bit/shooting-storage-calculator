@@ -34,7 +34,7 @@
       <div class="page-shell">
         <p class="eyebrow">PHOTO &amp; VIDEO STORAGE PLANNER</p>
         <h1>写真・動画<br />撮影容量シミュレーター</h1>
-        <p class="lede">撮影枚数と動画時間から、余裕を持ったメモリーカード容量を計算します。</p>
+        <p class="lede">写真は枚数と平均ファイルサイズ、動画は記録時間とビットレートから、余裕を持ったメモリーカード容量を計算します。</p>
       </div>
     </header>
 
@@ -46,17 +46,17 @@
         </div>
 
         <fieldset class="mode-selector">
-          <legend>計算する内容</legend>
+          <legend>容量を計算する撮影形式</legend>
           <div class="segmented-control" role="radiogroup" aria-label="計算モード">
-            <label><input type="radio" name="mode" value="photo" checked /><span>写真</span></label>
-            <label><input type="radio" name="mode" value="video" /><span>動画</span></label>
+            <label><input type="radio" name="mode" value="photo" checked /><span>写真容量</span></label>
+            <label><input type="radio" name="mode" value="video" /><span>動画の記録時間</span></label>
             <label><input type="radio" name="mode" value="both" /><span>写真＋動画</span></label>
           </div>
         </fieldset>
 
         <form id="calculator-form" novalidate>
           <fieldset class="input-group mode-photo">
-            <legend>写真の条件</legend>
+            <legend>写真の記録条件</legend>
             <div class="form-grid">
               <div class="field">
                 <label for="photo-format">記録形式</label>
@@ -70,7 +70,7 @@
                 </select>
               </div>
               <div class="field size-single">
-                <label for="photo-size">1枚あたりの平均ファイルサイズ</label>
+                <label for="photo-size">写真1枚あたりの平均ファイルサイズ</label>
                 <div class="unit-input"><input id="photo-size" name="photoSize" type="number" min="0.1" max="500" step="0.1" value="40" inputmode="decimal" /><span>MB</span></div>
               </div>
               <div class="field size-part-a" hidden>
@@ -82,7 +82,7 @@
                 <div class="unit-input"><input id="photo-size-b" name="photoSizeB" type="number" min="0.1" max="500" step="0.1" value="10" inputmode="decimal" /><span>MB</span></div>
               </div>
               <div class="field">
-                <label for="shots">撮影枚数（1日あたり）</label>
+                <label for="shots">撮影枚数（1日・1イベントあたり）</label>
                 <div class="unit-input"><input id="shots" name="shots" type="number" min="1" max="1000000" step="1" value="3000" inputmode="numeric" /><span>枚</span></div>
               </div>
               <div class="field">
@@ -94,10 +94,10 @@
           </fieldset>
 
           <fieldset class="input-group mode-video" hidden>
-            <legend>動画の条件</legend>
+            <legend>動画の記録条件</legend>
             <div class="form-grid">
               <div class="field field-wide">
-                <label for="bitrate">ビットレート</label>
+                <label for="bitrate">動画ビットレート</label>
                 <div class="unit-input"><input id="bitrate" name="bitrate" type="number" min="1" max="5000" step="1" value="100" inputmode="decimal" /><span>Mbps</span></div>
                 <div class="preset-row" aria-label="ビットレートの入力補助">
                   <span>入力補助</span>
@@ -105,11 +105,11 @@
                 </div>
               </div>
               <div class="field">
-                <label for="hours">撮影時間（1日あたり）</label>
+                <label for="hours">記録時間（1日・1イベントあたり）</label>
                 <div class="time-inputs"><div class="unit-input"><input id="hours" name="hours" type="number" min="0" max="99" step="1" value="2" inputmode="numeric" /><span>時間</span></div><div class="unit-input"><input id="minutes" name="minutes" type="number" min="0" max="59" step="1" value="0" inputmode="numeric" /><span>分</span></div></div>
               </div>
               <div class="field">
-                <label for="video-days">撮影日数／イベント数</label>
+                <label for="video-days">記録日数／イベント数</label>
                 <div class="unit-input"><input id="video-days" name="videoDays" type="number" min="1" max="365" step="1" value="1" inputmode="numeric" /><span>日</span></div>
               </div>
             </div>
@@ -163,13 +163,13 @@
       </section>
 
       <section class="info-section" aria-labelledby="how-to-title">
-        <div><p class="section-kicker">使い方</p><h2 id="how-to-title">撮影前に、容量の不安をなくす</h2><ol><li>過去の写真や動画から、おおよそのファイルサイズ・ビットレートを確認</li><li>撮影予定の枚数・時間・日数を入力</li><li>安全マージンを設定し、推奨容量と必要枚数を確認</li></ol></div>
+        <div><p class="section-kicker">使い方</p><h2 id="how-to-title">撮影前に、容量の不安をなくす</h2><ol><li>写真は平均ファイルサイズ、動画はビットレートを過去データから確認</li><li>写真の枚数、または動画の記録時間と日数を入力</li><li>安全マージンを設定し、推奨容量と必要枚数を確認</li></ol></div>
         <div><p class="section-kicker">サイズが分からないとき</p><h2>数枚の平均を使うのがおすすめ</h2><p>過去に撮影したRAW/JPEGファイルを数枚確認して平均値を使うと、より実態に近づきます。メーカーの仕様表は目安にとどめ、被写体や撮影設定で容量が変わることを考慮してください。</p></div>
       </section>
 
       <aside class="privacy-note">入力内容はこの端末のブラウザ内だけに保存されます。サーバーへ送信されることはありません。</aside>
     </main>
-    <footer class="site-footer"><div class="page-shell"><p>計算結果は目安です。ファイルサイズは撮影条件で変化し、カードの表示容量すべてを保存に使えるとは限りません。カメラが対応するカード規格・最大容量・書き込み速度をご確認ください。このツールはカードの速度性能を保証しません。大切な撮影では、容量に余裕を持つことをおすすめします。</p></div></footer>
+    <footer class="site-footer"><div class="page-shell"><p>計算結果は目安です。写真のファイルサイズや動画のビットレートは撮影条件で変化し、カードの表示容量すべてを保存に使えるとは限りません。カメラが対応するカード規格・最大容量・書き込み速度をご確認ください。このツールはカードの速度性能を保証しません。大切な撮影では、容量に余裕を持つことをおすすめします。</p></div></footer>
     <script type="module" src="script.js"></script>
   </body>
 </html>
