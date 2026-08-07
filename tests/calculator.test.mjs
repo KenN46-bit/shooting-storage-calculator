@@ -4,6 +4,7 @@ import {
   calculateStorage,
   cardCount,
   formatTime,
+  modeSectionVisibility,
   parseSharedState,
   photoCountForCard,
   photoDataMB,
@@ -120,4 +121,10 @@ test('不正なURLパラメータは破棄し、正当な条件だけを復元�
   const state = parseSharedState('?mode=both&photoSize=NaN&shots=-1&bitrate=100&hours=1&minutes=0&margin=20&card=128&format=raw-jpeg&photoSizeA=40&photoSizeB=10');
   assert.deepEqual(state, { mode: 'both', bitrate: 100, hours: 1, minutes: 0, margin: 20, selectedCard: 128, photoFormat: 'raw-jpeg', photoSizeA: 40, photoSizeB: 10 });
   assert.deepEqual(parseSharedState('?mode=invalid&card=999&margin=Infinity'), {});
+});
+
+test('モードに応じて写真と動画の条件欄を切り替える', () => {
+  assert.deepEqual(modeSectionVisibility('photo'), { photo: true, video: false });
+  assert.deepEqual(modeSectionVisibility('video'), { photo: false, video: true });
+  assert.deepEqual(modeSectionVisibility('both'), { photo: true, video: true });
 });

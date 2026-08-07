@@ -77,6 +77,10 @@ export function parseSharedState(search) {
   return state;
 }
 
+export function modeSectionVisibility(mode) {
+  return { photo: mode !== 'video', video: mode !== 'photo' };
+}
+
 export function formatGB(value) {
   if (value >= 1000) return `${trim(value / 1000)}TB`;
   return `${trim(value)}GB`;
@@ -117,8 +121,9 @@ function currentState() {
 }
 
 function setMode(mode) {
-  $('.mode-photo').hidden = mode === 'video';
-  $('.mode-video').hidden = mode === 'photo';
+  const visibility = modeSectionVisibility(mode);
+  $('.mode-photo').hidden = !visibility.photo;
+  $('.mode-video').hidden = !visibility.video;
 }
 
 function setPairFields(format) {
@@ -225,8 +230,9 @@ async function share() {
 function init() {
   let saved = null; try { saved = JSON.parse(localStorage.getItem('storage-calculator-state')); } catch { /* Ignore invalid saved data. */ }
   restore(urlState() || saved);
+  $$('input[name="mode"]').forEach((input) => input.addEventListener('change', (event) => { setMode(event.target.value); update(); }));
   $('#calculator-form').addEventListener('input', update);
-  $('#calculator-form').addEventListener('change', (event) => { if (event.target.name === 'mode') setMode(event.target.value); if (event.target.id === 'photo-format') setPairFields(event.target.value); if (event.target.id === 'margin') $('#custom-margin-wrap').hidden = event.target.value !== 'custom'; update(); });
+  $('#calculator-form').addEventListener('change', (event) => { if (event.target.id === 'photo-format') setPairFields(event.target.value); if (event.target.id === 'margin') $('#custom-margin-wrap').hidden = event.target.value !== 'custom'; update(); });
   $$('.preset-row button').forEach((button) => button.addEventListener('click', () => { $('#bitrate').value = button.dataset.bitrate; update(); }));
   $('#selected-card').addEventListener('change', update); $('#share-button').addEventListener('click', share); update();
 }
