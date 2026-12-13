@@ -2,6 +2,18 @@
   "name": "photo-video-storage-calculator",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
+  "author": "KenN46-bit",
+  "homepage": "https://shooting-storage-calculator.pages.dev/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KenN46-bit/shooting-storage-calculator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KenN46-bit/shooting-storage-calculator/issues"
+  },
   "type": "module",
-  "scripts": { "test": "node --test tests/calculator.test.mjs" }
+  "scripts": {
+    "test": "node --test tests/calculator.test.mjs"
+  }
 }
